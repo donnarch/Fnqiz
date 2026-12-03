@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FNQIZ · Qozonxona platformasi (prototip)</title>
+<style>
+:root{--bg:#f2f4f7;--card:#fff;--ink:#1b2430;--muted:#5f6b7a;--line:#e1e6ed;--pri:#0b5cad;--pri2:#e8f1fb;--ok:#1a7f37;--okb:#e6f4ea;--warn:#a15c00;--warnb:#fff4e0;--bad:#c62828;--badb:#fdecec;--side:#14263d}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--side);color:#dbe4ef;padding:16px 10px}
+.brand{padding:4px 10px 14px;border-bottom:1px solid #2a3f5c;margin-bottom:10px}
+.brand b{display:block;font-size:17px;color:#fff}
+.brand small{color:#9fb3cb}
+nav a{display:flex;justify-content:space-between;align-items:center;color:#dbe4ef;text-decoration:none;padding:9px 12px;border-radius:7px;margin:2px 0}
+nav a:hover{background:#1f3654}
+nav a.on{background:var(--pri);color:#fff}
+nav .cnt{background:var(--bad);color:#fff;border-radius:10px;padding:0 7px;font-size:12px}
+main{padding:0 22px 40px;min-width:0}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0}
+.top h1{font-size:20px;margin:0}
+.top .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.banner{background:var(--warnb);border:1px solid #f0d199;color:#6b4200;padding:9px 12px;border-radius:8px;margin-bottom:16px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 12px}
+.card h3{font-size:15px;margin:0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi small{color:var(--muted);display:block}
+.kpi b{font-size:22px}
+.kpi.bad{border-color:#f3b6b6;background:var(--badb)}
+.kpi.warn{border-color:#f0d199;background:var(--warnb)}
+.badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge.ok{background:var(--okb);color:var(--ok)}
+.badge.warn{background:var(--warnb);color:var(--warn)}
+.badge.bad{background:var(--badb);color:var(--bad)}
+.badge.info{background:var(--pri2);color:var(--pri)}
+.badge.mute{background:#eef0f3;color:var(--muted)}
+.grp{border-left:5px solid var(--ok)}
+.grp.warn{border-left-color:#e09a2b}
+.grp.bad{border-left-color:var(--bad)}
+.grp-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.row span{color:var(--muted)}
+.rec{margin-top:10px;padding:9px 11px;border-radius:7px;background:var(--okb);color:#124d24}
+.grp.warn .rec{background:var(--warnb);color:#6b4200}
+.grp.bad .rec{background:var(--badb);color:#7d1515;font-weight:600}
+.boilers{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.boiler{border:1px solid var(--line);border-radius:9px;padding:12px;border-top:4px solid var(--ok)}
+.boiler.st-reserve{border-top-color:#8a96a8}
+.boiler.st-repair{border-top-color:#e09a2b}
+.boiler.st-trip{border-top-color:var(--bad);background:var(--badb)}
+.boiler .b-h{display:flex;justify-content:space-between;align-items:baseline}
+.boiler .b-h b{font-size:18px}
+.boiler small{color:var(--muted)}
+.bar{height:8px;background:#e9edf2;border-radius:5px;overflow:hidden;margin:8px 0 3px}
+.bar i{display:block;height:100%;background:var(--pri)}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #cdd5df;border-radius:6px;background:#fff;width:100%;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+input[type=checkbox]{width:auto}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.form .wide{grid-column:1/-1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--pri);background:var(--pri);color:#fff;padding:7px 13px;border-radius:6px;white-space:nowrap;text-decoration:none;display:inline-block}
+button.sec{background:#fff;color:var(--pri)}
+button.danger{background:var(--bad);border-color:var(--bad)}
+button.small{padding:3px 9px;font-size:12px}
+.lang button{background:#fff;color:var(--pri);padding:5px 10px}
+.lang button.on{background:var(--pri);color:#fff}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;background:#f8f9fb;white-space:nowrap}
+td.badv{color:var(--bad);font-weight:700;background:var(--badb)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.muted{color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.alarm{border:1px solid #f3b6b6;background:var(--badb);border-radius:9px;padding:12px;margin-bottom:10px}
+.alarm.warnk{border-color:#f0d199;background:var(--warnb)}
+.alarm .ah{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.5);display:flex;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto;z-index:50}
+.modal.hidden{display:none}
+.modal-box{background:#fff;border-radius:12px;max-width:620px;width:100%;padding:20px}
+.check{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+.check input{margin-top:3px}
+.stars button{background:#fff;color:#c9a100;border-color:#e2d59a;font-size:18px;padding:2px 9px}
+.stars button.on{background:#fff6cc}
+.issue{border-left:4px solid var(--warn);padding:8px 12px;margin:8px 0;background:#fffaf0;border-radius:0 7px 7px 0}
+.issue.bad{border-left-color:var(--bad);background:#fff5f5}
+.issue.mute{border-left-color:#8a96a8;background:#f7f8fa}
+ol li,ul li{margin:4px 0}
+input.need{border-color:var(--bad);box-shadow:0 0 0 3px #f8caca}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#14263d;color:#fff;padding:11px 16px;border-radius:9px;max-width:90vw;opacity:0;pointer-events:none;transition:.2s;z-index:60}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ aside{position:sticky;top:0;z-index:20;padding:8px}
+ .brand{display:none}
+ nav{display:flex;overflow-x:auto;gap:4px}
+ nav a{white-space:nowrap;margin:0}
+ .g2,.g3{grid-template-columns:1fr}
+ main{padding:0 12px 30px}
+}
+@media print{
+ aside,.top .tools,.banner,.noprint,button{display:none!important}
+ .layout{display:block}
+ body{background:#fff}
+ .card{border:none;padding:0}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modal-box" id="modal-box"></div></div>
+<script>
+"use strict";
+/* ============ CONSTANTS (from the design note, Book 7, UZLITI Engineering 2020) ============ */
+const KEY='fnqiz_proto_v1';
+const WASTE=23;                       // t/h of medium-pressure steam from existing waste-heat boilers (embedded note)
+const GAS_PER_T=17985.4/187.7;        // nm3 gas per t of steam (main text: 17 985,4 nm3/h at 187,7 t/h)
+const MW_PER_T=152.8/187.7;           // MW per t/h (table 1)
+const GCAL_PER_T=0.7;                 // Gcal per t (table 1: 1 026 156,8 / 1 466 015,4)
+const EFF=0.9, LHV_GAS=8100, LHV_MAZUT=9500; // mazut LHV is an assumption
+const GROUP={sd:{cap:100,p:'1,4',t:300},vd:{cap:25,p:'4,0',t:420}};
+const STATUSES=['work','reserve','repair','trip'];
+const RFIELDS=[
+ {k:'P',  n:{uz:'Bugʻ bosimi',ru:'Давление пара'},u:{uz:'MPa',ru:'МПа'},s:0.01},
+ {k:'T',  n:{uz:'Bugʻ harorati',ru:'Температура пара'},u:{uz:'°C',ru:'°C'},s:1},
+ {k:'level',n:{uz:'Barabanda suv sathi',ru:'Уровень воды в барабане'},u:{uz:'mm',ru:'мм'},s:1},
+ {k:'flue',n:{uz:'Chiqib ketuvchi gazlar harorati',ru:'Температура уходящих газов'},u:{uz:'°C',ru:'°C'},s:1},
+ {k:'vac',n:{uz:'Oʻtxonadagi siyraklanish',ru:'Разрежение в топке'},u:{uz:'Pa',ru:'Па'},s:1},
+ {k:'gasP',n:{uz:'Gorelka oldida gaz bosimi',ru:'Давление газа перед горелками'},u:{uz:'kPa',ru:'кПа'},s:0.1}
+];
+const LIM={
+ sd:{P:[1.25,1.45],T:[285,310],level:[-50,50],flue:[110,180],vac:[20,60],gasP:[10,35]},
+ vd:{P:[3.8,4.05],T:[405,430],level:[-50,50],flue:[110,180],vac:[20,60],gasP:[10,35]}
+};
+const CAUSES=[
+ {k:'gas_p_high',uz:'Gorelka oldida gaz bosimi oshdi',ru:'Повышение давления газа перед горелками'},
+ {k:'gas_p_low',uz:'Gorelka oldida gaz bosimi pasaydi',ru:'Понижение давления газа перед горелками'},
+ {k:'vac_low',uz:'Oʻtxonada siyraklanish kamaydi',ru:'Уменьшение разрежения в топке'},
+ {k:'air_low',uz:'Gorelka oldida havo bosimi pasaydi',ru:'Понижение давления воздуха перед горелками'},
+ {k:'flame',uz:'Gorelka mashʼali oʻchdi',ru:'Погасание факела горелки'},
+ {k:'steam_high',uz:'Qozondan chiqishda bugʻ bosimi oshdi',ru:'Повышение давления пара на выходе из котла'},
+ {k:'level_low',rec:1,uz:'Barabanda suv sathi pasaydi',ru:'Понижение уровня воды в барабане'},
+ {k:'level_high',rec:1,uz:'Barabanda suv sathi oshdi',ru:'Повышение уровня воды в барабане'},
+ {k:'fan',rec:1,uz:'Tutun soʻrgich / ventilyator toʻxtadi',ru:'Останов дымососа / вентилятора'},
+ {k:'power',rec:1,uz:'Elektr taʼminoti uzildi',ru:'Исчезновение электропитания'},
+ {k:'gas_leak',uz:'Gaz konsentratsiyasi 10% NKPR ga yetdi',ru:'Загазованность 10% НКПР'},
+ {k:'other',uz:'Boshqa sabab',ru:'Другая причина'}
+];
+const CHECKS=[
+ {uz:'Avariya sababi aniqlandi va bartaraf etildi',ru:'Причина аварии установлена и устранена'},
+ {uz:'Oʻtxona va gaz yoʻllari shamollatildi (ventilyatsiya qilindi)',ru:'Топка и газоходы провентилированы'},
+ {uz:'Barabandagi suv sathi meʼyorda',ru:'Уровень воды в барабане в норме'},
+ {uz:'Gorelka oldida gaz va havo bosimi meʼyorda',ru:'Давление газа и воздуха перед горелками в норме'},
+ {uz:'Himoya avtomatikasi va gaz klapanlari tekshirildi',ru:'Автоматика безопасности и газовые клапаны проверены'},
+ {uz:'Smena boshligʻi qayta ishga tushirishga ruxsat berdi',ru:'Начальник смены разрешил повторный пуск'}
+];
+const WPOINTS={
+ feed_sd:{uz:'Taʼminot suvi — SD qozonlari (1,4 MPa)',ru:'Питательная вода — котлы СД (1,4 МПа)'},
+ feed_vd:{uz:'Taʼminot suvi — VD qozonlari (4,0 MPa)',ru:'Питательная вода — котлы ВД (4,0 МПа)'},
+ cond:{uz:'Qaytgan kondensat',ru:'Возвратный конденсат'},
+ hov:{uz:'Kimyoviy tozalangan suv (KTS)',ru:'Химочищенная вода (ХОВ)'}
+};
+const WFIELDS=[
+ {k:'hard',n:{uz:'Umumiy qattiqlik',ru:'Общая жёсткость'},u:{uz:'mkg-ekv/kg',ru:'мкг-экв/кг'}},
+ {k:'o2',n:{uz:'Erigan kislorod',ru:'Растворённый кислород'},u:{uz:'mkg/kg',ru:'мкг/кг'}},
+ {k:'ph',n:{uz:'pH',ru:'pH'},u:{uz:'',ru:''}},
+ {k:'oil',n:{uz:'Neft mahsulotlari',ru:'Нефтепродукты'},u:{uz:'mg/kg',ru:'мг/кг'}}
+];
+const WLIM={
+ feed_sd:{hard:[0,10],o2:[0,30],ph:[8.5,9.5],oil:[0,1]},
+ feed_vd:{hard:[0,5],o2:[0,20],ph:[8.5,9.5],oil:[0,0.5]},
+ cond:{hard:[0,10],ph:[7.5,9.5],oil:[0,0.5]},
+ hov:{hard:[0,10],ph:[7,9]}
+};
+const ROLES={
+ head:{uz:'Smena boshligʻi',ru:'Начальник смены'},
+ op:{uz:'Qozon operatori',ru:'Оператор котельной'},
+ chem:{uz:'Kimyogar-laborant',ru:'Лаборант химводоподготовки'},
+ mach:{uz:'Nasos mashinisti',ru:'Машинист насосных установок'},
+ elec:{uz:'Elektromontyor',ru:'Электромонтёр'},
+ kip:{uz:'NOʻA (KIPiA) slesari',ru:'Слесарь КИПиА'}
+};
+const CERTS={
+ boiler:{uz:'Bugʻ qozonlari operatori guvohnomasi',ru:'Удостоверение оператора паровых котлов'},
+ gas:{uz:'Gaz xavfsizligi boʻyicha bilim sinovi',ru:'Проверка знаний по газовой безопасности'},
+ elec:{uz:'Elektr xavfsizligi guruhi',ru:'Группа по электробезопасности'},
+ labor:{uz:'Mehnat muhofazasi boʻyicha bilim sinovi',ru:'Проверка знаний по охране труда'}
+};
+
+/* ============ TRANSLATIONS ============ */
+const I18N={
+uz:{
+ app:'FNQIZ · Qozonxona platformasi',sub:'Bugʻ qozonxonasi — prototip',
+ banner:'PROTOTIP. Raqamlar namunaviy — 2020-yilgi loyiha hujjati (UZLITI Engineering, 7-kitob) asosida. Haqiqiy uskunaga ulanmagan. Kiritilgan maʼlumotlar faqat shu brauzerda saqlanadi.',
+ user:'Foydalanuvchi',user_ph:'Ismingiz (F.I.Sh.)',ask_name:'Avval yuqoridagi “Foydalanuvchi” maydoniga ismingizni yozing.',copy_hint:'Matnni nusxalab, Telegram yoki email orqali yuboring.',
+ nav_dash:'Bosh panel',nav_shift:'Smena jurnali',nav_events:'Avariyalar va hodisalar',nav_water:'Suv kimyosi',nav_equip:'Uskunalar va koʻriklar',nav_staff:'Xodimlar guvohnomalari',nav_reports:'Hisobotlar',nav_doc:'Loyiha hujjati',nav_feedback:'Fikr bildirish',nav_help:'Yordam va maʼlumotlar',
+ grp_sd:'Oʻrta bosimli bugʻ (SD) — 1,4 MPa, 300 °C',grp_vd:'Yuqori bosimli bugʻ (VD) — 4,0 MPa, 420 °C',
+ lvl_ok:'Meʼyorda',lvl_warn:'Diqqat',lvl_bad:'Bugʻ yetishmaydi',
+ demand:'Talab',waste_steam:'Utilizator qozonlardan',cap_work:'Ishlayotgan qozonlar quvvati',need:'Qozonlardan kerak',load:'Yuklanish',n1:'Yana bitta qozon toʻxtasa yetadimi?',yes:'Ha',no:'Yoʻq',
+ rec_start:'Bugʻ yetishmaydi: {d} t/soat. Rezervdagi qozonni ishga tushiring: {b}.',
+ rec_none:'Bugʻ yetishmaydi: {d} t/soat, rezervda qozon yoʻq! Isteʼmolni kamaytirish yoki taʼmirni tezlashtirish kerak.',
+ rec_n1_res:'Hozircha yetadi, lekin yana bitta qozon toʻxtasa kamomad boʻladi. {b} qozonini issiq rezervda tayyor tuting.',
+ rec_n1_none:'Hozircha yetadi, lekin rezerv yoʻq: yana bitta qozon toʻxtasa kamomad boʻladi.',
+ rec_high:'Yuklanish 90% dan yuqori. Rezerv qozonni tayyorlang.',
+ rec_ok:'Bugʻ yetarli, rezerv bor.',
+ kpi_steam:'Qozonlar ishlab chiqarishi',kpi_heat:'Issiqlik quvvati',kpi_gas:'Gaz sarfi',kpi_mazut:'Mazut sarfi',kpi_alarms:'Ochiq avariya/hodisalar',kpi_overdue:'Muddati oʻtgan koʻriklar',kpi_cond:'Kondensat sifati',
+ st_work:'Ishlamoqda',st_reserve:'Rezervda',st_repair:'Taʼmirda',st_trip:'Avariya toʻxtashi',
+ boilers:'Qozonlar',mode:'Rejim sozlamalari',fuel:'Yoqilgʻi',fuel_gas:'Tabiiy gaz (asosiy)',fuel_mazut:'Mazut M100 (avariya yoqilgʻisi)',waste_toggle:'Mavjud utilizator qozonlardan 23 t/soat SD bugʻini hisobga olish',
+ d_sd:'Texnologiya, SD (t/soat)',d_own:'Qozonxona oʻz ehtiyoji (t/soat)',d_vd:'Texnologiya, VD (t/soat)',
+ calc_note:'Hisob asosi (hujjatdan): 1 t/soat bugʻ = 0,814 MVt; gaz 95,8 nm³ / t bugʻ (17 985,4 nm³/soat ÷ 187,7 t/soat); qozon FIK 90%; gazning issiqlik berishi 8100 kkal/nm³. Mazut issiqlik berishi 9500 kkal/kg deb qabul qilingan. Qozonxona oʻz ehtiyoji SD bugʻidan olinadi deb hisoblangan.',
+ th:'t/soat',per_h:'/soat',
+ // shift
+ rd_title:'Koʻrsatkichlarni kiritish (aylanib chiqish)',boiler:'Qozon',shift:'Smena',note:'Izoh',save:'Saqlash',time:'Vaqt',by:'Kim kiritdi',norm:'Meʼyor',
+ rd_saved:'Saqlandi.',rd_out:'Meʼyordan tashqari qiymatlar — “Avariyalar va hodisalar” boʻlimida ogohlantirish yaratildi:',rd_none:'Hali koʻrsatkich kiritilmagan.',rd_last:'Oxirgi koʻrsatkichlar',
+ rd_need:'Kamida bitta qiymat kiriting.',
+ ho_title:'Smenani topshirish',ho_from:'Topshirdi',ho_to:'Qabul qildi',ho_open:'Topshirish paytida ochiq hodisalar',ho_list:'Smena topshirish yozuvlari',ho_need:'“Qabul qildi” maydonini toʻldiring.',
+ // events
+ ev_new:'Avariyani qayd etish',ev_sim:'Sinov: tasodifiy avariya',ev_active:'Ochiq avariya va ogohlantirishlar',ev_hist:'Hodisalar tarixi',ev_none:'Ochiq hodisa yoʻq.',
+ cause:'Sabab',kind:'Turi',status:'Holati',k_alarm:'Avariya toʻxtashi',k_warn:'Ogohlantirish',k_info:'Maʼlumot',
+ s_active:'Yangi',s_ack:'Qabul qilingan',s_closed:'Yopilgan',
+ ack:'Qabul qildim',restart:'Qayta ishga tushirish…',close:'Yopish',cancel:'Bekor qilish',
+ rec_mark:'hujjatda yoʻq — tavsiya etiladi',
+ ck_title:'Qayta ishga tushirishdan oldin tekshiruv',ck_fix:'Nima qilindi (nosozlik qanday bartaraf etildi)',ck_sup:'Ruxsat bergan smena boshligʻi',ck_after:'Qozonni qaysi holatga oʻtkazish',ck_need:'Barcha bandlarni belgilang, nima qilinganini va smena boshligʻi ismini yozing.',
+ ck_doc:'Hujjat talabi: avariya toʻxtashidan keyin qayta ishga tushirish faqat nosozlik bartaraf etilgandan soʻng operator tomonidan qoʻlda bajariladi.',
+ close_note:'Yopish izohi:',ack_by:'Qabul qildi',fixed:'Bartaraf etildi',closed_by:'Ruxsat berdi',
+ st_changed:'Holat oʻzgartirildi',from_reading:'Koʻrsatkich meʼyordan tashqari',
+ // water
+ w_title:'Laboratoriya tahlilini kiritish',w_point:'Namuna olingan joy',w_last:'Oxirgi tahlillar',w_norms:'Namunaviy meʼyorlar',w_none:'Tahlil yoʻq.',
+ w_cond_ok:'Kondensat meʼyorda — bypass orqali toʻgʻridan-toʻgʻri deaeratorga yuborish mumkin.',
+ w_cond_bad:'Kondensat meʼyordan tashqari — deaeratorga YUBORILMASIN, tozalash stansiyasiga yoʻnaltiring.',
+ w_cond_unk:'Kondensat tahlili hali yoʻq.',w_result:'Natija',w_okv:'Meʼyorda',w_badv:'Meʼyordan tashqari',
+ w_norm_note:'Meʼyorlar namunaviy. Haqiqiy meʼyorlarni zavod kimyogari/texnologi tasdiqlashi kerak. Neft zavodida kondensatga neft mahsulotlari tushishi asosiy xavf.',
+ // equipment
+ eq_title:'Uskunalar reyestri va koʻriklar jadvali',eq_name:'Uskuna',eq_insp:'Koʻrik / tekshiruv turi',eq_last:'Oxirgi',eq_next:'Keyingi',eq_every:'Davriyligi',eq_days:'kun',eq_done:'Bajarildi',
+ eq_over:'Muddati oʻtgan',eq_soon:'30 kun ichida',eq_ok:'Meʼyorda',eq_left:'{n} kun qoldi',eq_late:'{n} kun kechikdi',
+ eq_note:'Davriyliklar namunaviy. Haqiqiy muddatlar qozon va quvurlar qoidalari hamda zavod jadvaliga koʻra kiritiladi.',
+ // staff
+ sf_title:'Xodimlar guvohnomalari va bilim sinovlari',sf_name:'F.I.Sh.',sf_role:'Lavozim',sf_cert:'Guvohnoma / sinov',sf_exp:'Amal qilish muddati',sf_add:'Qoʻshish',sf_del:'Oʻchirish',sf_need:'Ism va muddatni kiriting.',
+ sf_valid:'Amalda',sf_soon:'Tez orada tugaydi',sf_expired:'Muddati oʻtgan',sf_note:'Ismlar namunaviy. Hujjat talabi: xizmat koʻrsatishga 18 yoshdan oshgan, oʻqitilgan va imtihon topshirgan shaxslar qoʻyiladi.',
+ // reports
+ rp_title:'Kunlik va oylik hisobot (joriy rejim boʻyicha)',rp_print:'Chop etish / PDF',rp_prices:'Narxlar (namunaviy — haqiqiy narxlarni kiriting)',
+ p_gas:'Gaz narxi, soʻm / 1000 nm³',p_mazut:'Mazut narxi, soʻm / t',p_steam:'TEC bugʻi narxi, soʻm / Gkal',
+ rp_item:'Koʻrsatkich',rp_day:'1 kun',rp_month:'30 kun',
+ r_steam:'Ishlab chiqarilgan bugʻ, t',r_heat:'Issiqlik, Gkal',r_gas:'Gaz, ming nm³',r_mazut:'Mazut, t',r_tut:'Shartli yoqilgʻi, t.sh.y.',
+ r_cost_own:'Oʻz bugʻimiz — yoqilgʻi xarajati, mln soʻm',r_cost_buy:'TEC dan sotib olsa, mln soʻm',r_save:'Farq (tejash), mln soʻm',
+ rp_cost_note:'Faqat yoqilgʻi xarajati hisoblangan (elektr, suv, ish haqi, amortizatsiya kiritilmagan).',
+ rp_act:'Bugungi faoliyat',rp_readings:'Kiritilgan koʻrsatkichlar',rp_events:'Hodisalar',rp_alarms:'shundan avariya toʻxtashlari',rp_water:'Suv tahlillari (meʼyordan tashqari)',rp_date:'Hisobot sanasi',
+ // doc
+ doc_title:'Loyiha hujjati: asosiy maʼlumotlar',doc_issues:'Hujjatda topilgan muammolar (loyihachilarga yuborish uchun)',
+ doc_src:'Manba: «Fargʻona NQIZda bugʻ qozonxonasi qurilishi», 7-kitob, Issiqlik taʼminoti boʻlimi, dastlabki tushuntirish xati. UZLITI Engineering, Toshkent, 2020.',
+ sev_bad:'Jiddiy',sev_warn:'Muhim',sev_mute:'Kichik',
+ // feedback
+ fb_title:'Prototip haqida fikringiz',fb_intro:'Bu prototip. Iltimos, ochiq yozing: nima foydali, nima ortiqcha, nima yetishmaydi. Yozib boʻlgach “Faylni yuklab olish” tugmasini bosing va faylni masʼul shaxsga yuboring (Telegram, email yoki fleshka orqali).',
+ fb_name:'Ismingiz',fb_role:'Lavozimingiz',fb_page:'Qaysi boʻlim haqida',fb_all:'Umuman platforma',fb_rate:'Bahoyingiz',fb_good:'Nima foydali?',fb_bad:'Nima yetishmaydi yoki nima noqulay?',fb_send:'Fikrni saqlash',fb_saved:'Rahmat! Fikringiz saqlandi. Endi faylni yuklab oling va yuboring.',
+ fb_list:'Saqlangan fikrlar',fb_dl:'Faylni yuklab olish (.txt)',fb_copy:'Matnni nusxalash',fb_copied:'Nusxalandi — Telegramga joylashtiring.',fb_need:'Baho qoʻying yoki matn yozing.',fb_none:'Hali fikr yoʻq.',fb_del:'Oʻchirish',
+ // help
+ h_title:'Qanday foydalanish',h_data:'Maʼlumotlar',h_export:'Barcha maʼlumotlarni eksport (.json)',h_import:'Import (.json)',h_reset:'Namunaviy maʼlumotlarga qaytarish',h_reset_q:'Barcha kiritilgan maʼlumotlar oʻchiriladi. Davom etasizmi?',h_imported:'Import qilindi.',h_badfile:'Fayl notoʻgʻri.',
+ h_store:'Maʼlumotlar faqat shu kompyuterdagi shu brauzerda saqlanadi. Boshqa xodim boshqa kompyuterda oʻz nusxasini koʻradi. Haqiqiy versiyada barcha maʼlumotlar umumiy serverda boʻladi.',
+ h_steps:['Yuqorida ismingizni yozing — barcha yozuvlar shu ism bilan saqlanadi.','“Bosh panel”: 6 ta qozon holati, bugʻ balansi va tavsiyalar. Qozon holatini oʻzgartirib koʻring — panel darhol nima qilish kerakligini aytadi.','“Smena jurnali”: aylanib chiqishda koʻrsatkichlarni kiriting. Meʼyordan tashqari qiymat qizil boʻladi va ogohlantirish yaratiladi. Smena topshirish yozuvi ham shu yerda.','“Avariyalar va hodisalar”: avariyani qabul qiling va tekshiruv roʻyxati orqali qayta ishga tushiring. “Sinov” tugmasi tasodifiy avariya yaratadi.','“Suv kimyosi”: laboratoriya natijalari; kondensatni deaeratorga yuborish mumkinmi — platforma aytadi.','“Uskunalar”, “Xodimlar”: muddati oʻtgan koʻrik va guvohnomalar.','“Hisobotlar”: kunlik/oylik hisob, oʻz bugʻi va TEC bugʻi narxini solishtirish, chop etish.','“Fikr bildirish”: fikringizni yozing va faylni yuboring.']
+},
+ru:{
+ app:'ФНПЗ · Платформа котельной',sub:'Паровая котельная — прототип',
+ banner:'ПРОТОТИП. Цифры примерные — на основе проектной записки 2020 г. (UZLITI Engineering, книга 7). Не подключён к реальному оборудованию. Введённые данные хранятся только в этом браузере.',
+ user:'Пользователь',user_ph:'Ваше имя (Ф.И.О.)',ask_name:'Сначала впишите своё имя в поле «Пользователь» вверху.',copy_hint:'Скопируйте текст и отправьте через Telegram или email.',
+ nav_dash:'Главная панель',nav_shift:'Сменный журнал',nav_events:'Аварии и события',nav_water:'Химия воды',nav_equip:'Оборудование и осмотры',nav_staff:'Удостоверения персонала',nav_reports:'Отчёты',nav_doc:'Проектный документ',nav_feedback:'Оставить отзыв',nav_help:'Помощь и данные',
+ grp_sd:'Пар среднего давления (СД) — 1,4 МПа, 300 °C',grp_vd:'Пар высокого давления (ВД) — 4,0 МПа, 420 °C',
+ lvl_ok:'В норме',lvl_warn:'Внимание',lvl_bad:'Дефицит пара',
+ demand:'Потребность',waste_steam:'От котлов-утилизаторов',cap_work:'Мощность работающих котлов',need:'Нужно от котлов',load:'Загрузка',n1:'Хватит, если остановится ещё один котёл?',yes:'Да',no:'Нет',
+ rec_start:'Дефицит пара: {d} т/ч. Запустите резервный котёл: {b}.',
+ rec_none:'Дефицит пара: {d} т/ч, резервных котлов нет! Нужно снизить потребление или ускорить ремонт.',
+ rec_n1_res:'Пока хватает, но при останове ещё одного котла будет дефицит. Держите котёл {b} в горячем резерве.',
+ rec_n1_none:'Пока хватает, но резерва нет: при останове ещё одного котла будет дефицит.',
+ rec_high:'Загрузка выше 90%. Подготовьте резервный котёл.',
+ rec_ok:'Пара достаточно, резерв есть.',
+ kpi_steam:'Выработка котлов',kpi_heat:'Тепловая мощность',kpi_gas:'Расход газа',kpi_mazut:'Расход мазута',kpi_alarms:'Открытые аварии/события',kpi_overdue:'Просроченные осмотры',kpi_cond:'Качество конденсата',
+ st_work:'В работе',st_reserve:'В резерве',st_repair:'В ремонте',st_trip:'Аварийный останов',
+ boilers:'Котлы',mode:'Настройки режима',fuel:'Топливо',fuel_gas:'Природный газ (основное)',fuel_mazut:'Мазут М100 (аварийное топливо)',waste_toggle:'Учитывать 23 т/ч пара СД от существующих котлов-утилизаторов',
+ d_sd:'Технология, СД (т/ч)',d_own:'Собственные нужды котельной (т/ч)',d_vd:'Технология, ВД (т/ч)',
+ calc_note:'Основа расчёта (из документа): 1 т/ч пара = 0,814 МВт; газ 95,8 нм³ на 1 т пара (17 985,4 нм³/ч ÷ 187,7 т/ч); КПД котлов 90%; теплота сгорания газа 8100 ккал/нм³. Для мазута принято 9500 ккал/кг. Собственные нужды котельной покрываются паром СД.',
+ th:'т/ч',per_h:'/ч',
+ rd_title:'Ввод показаний (обход)',boiler:'Котёл',shift:'Смена',note:'Примечание',save:'Сохранить',time:'Время',by:'Кто ввёл',norm:'Норма',
+ rd_saved:'Сохранено.',rd_out:'Значения вне нормы — в разделе «Аварии и события» создано предупреждение:',rd_none:'Показаний пока нет.',rd_last:'Последние показания',
+ rd_need:'Введите хотя бы одно значение.',
+ ho_title:'Передача смены',ho_from:'Сдал',ho_to:'Принял',ho_open:'Открытые события при передаче',ho_list:'Записи о передаче смены',ho_need:'Заполните поле «Принял».',
+ ev_new:'Зарегистрировать аварию',ev_sim:'Тест: случайная авария',ev_active:'Открытые аварии и предупреждения',ev_hist:'История событий',ev_none:'Открытых событий нет.',
+ cause:'Причина',kind:'Тип',status:'Статус',k_alarm:'Аварийный останов',k_warn:'Предупреждение',k_info:'Информация',
+ s_active:'Новое',s_ack:'Принято',s_closed:'Закрыто',
+ ack:'Принял',restart:'Повторный пуск…',close:'Закрыть',cancel:'Отмена',
+ rec_mark:'нет в документе — рекомендуется',
+ ck_title:'Проверка перед повторным пуском',ck_fix:'Что сделано (как устранена неисправность)',ck_sup:'Начальник смены, разрешивший пуск',ck_after:'Перевести котёл в состояние',ck_need:'Отметьте все пункты, опишите, что сделано, и укажите начальника смены.',
+ ck_doc:'Требование документа: повторный пуск после аварийного отключения производится оператором вручную после устранения неисправностей.',
+ close_note:'Комментарий при закрытии:',ack_by:'Принял',fixed:'Устранено',closed_by:'Разрешил',
+ st_changed:'Изменён статус',from_reading:'Показание вне нормы',
+ w_title:'Ввод лабораторного анализа',w_point:'Точка отбора',w_last:'Последние анализы',w_norms:'Примерные нормы',w_none:'Анализов нет.',
+ w_cond_ok:'Конденсат в норме — можно подавать по байпасу напрямую в деаэратор.',
+ w_cond_bad:'Конденсат вне нормы — НЕ подавать в деаэратор, направить на станцию очистки.',
+ w_cond_unk:'Анализа конденсата пока нет.',w_result:'Результат',w_okv:'В норме',w_badv:'Вне нормы',
+ w_norm_note:'Нормы примерные. Фактические нормы должен утвердить химик/технолог завода. На НПЗ главный риск — попадание нефтепродуктов в конденсат.',
+ eq_title:'Реестр оборудования и график осмотров',eq_name:'Оборудование',eq_insp:'Вид осмотра / проверки',eq_last:'Последний',eq_next:'Следующий',eq_every:'Периодичность',eq_days:'дн.',eq_done:'Выполнено',
+ eq_over:'Просрочено',eq_soon:'В течение 30 дней',eq_ok:'В норме',eq_left:'осталось {n} дн.',eq_late:'просрочено на {n} дн.',
+ eq_note:'Периодичность примерная. Фактические сроки вносятся по Правилам котлов и трубопроводов и графику завода.',
+ sf_title:'Удостоверения и проверки знаний персонала',sf_name:'Ф.И.О.',sf_role:'Должность',sf_cert:'Удостоверение / проверка',sf_exp:'Действует до',sf_add:'Добавить',sf_del:'Удалить',sf_need:'Введите имя и срок.',
+ sf_valid:'Действует',sf_soon:'Скоро истекает',sf_expired:'Просрочено',sf_note:'Имена примерные. Требование документа: к обслуживанию допускаются лица старше 18 лет, прошедшие обучение и сдавшие экзамены.',
+ rp_title:'Суточный и месячный отчёт (по текущему режиму)',rp_print:'Печать / PDF',rp_prices:'Цены (примерные — введите фактические)',
+ p_gas:'Цена газа, сум / 1000 нм³',p_mazut:'Цена мазута, сум / т',p_steam:'Цена пара ТЭЦ, сум / Гкал',
+ rp_item:'Показатель',rp_day:'1 сутки',rp_month:'30 суток',
+ r_steam:'Выработано пара, т',r_heat:'Тепло, Гкал',r_gas:'Газ, тыс. нм³',r_mazut:'Мазут, т',r_tut:'Условное топливо, т.у.т.',
+ r_cost_own:'Свой пар — затраты на топливо, млн сум',r_cost_buy:'Если покупать у ТЭЦ, млн сум',r_save:'Разница (экономия), млн сум',
+ rp_cost_note:'Учтены только затраты на топливо (без электроэнергии, воды, зарплаты, амортизации).',
+ rp_act:'Активность за сегодня',rp_readings:'Введено показаний',rp_events:'Событий',rp_alarms:'из них аварийных остановов',rp_water:'Анализы воды (вне нормы)',rp_date:'Дата отчёта',
+ doc_title:'Проектный документ: основные данные',doc_issues:'Найденные в документе проблемы (для передачи проектировщикам)',
+ doc_src:'Источник: «Строительство паровой котельной на Ферганском НПЗ», книга 7, раздел Теплоснабжение, предварительная пояснительная записка. UZLITI Engineering, Ташкент, 2020.',
+ sev_bad:'Серьёзно',sev_warn:'Важно',sev_mute:'Мелкое',
+ fb_title:'Ваше мнение о прототипе',fb_intro:'Это прототип. Пишите честно: что полезно, что лишнее, чего не хватает. После этого нажмите «Скачать файл» и отправьте файл ответственному (Telegram, email или флешка).',
+ fb_name:'Ваше имя',fb_role:'Ваша должность',fb_page:'О каком разделе',fb_all:'Платформа в целом',fb_rate:'Ваша оценка',fb_good:'Что полезно?',fb_bad:'Чего не хватает или что неудобно?',fb_send:'Сохранить отзыв',fb_saved:'Спасибо! Отзыв сохранён. Теперь скачайте файл и отправьте.',
+ fb_list:'Сохранённые отзывы',fb_dl:'Скачать файл (.txt)',fb_copy:'Скопировать текст',fb_copied:'Скопировано — вставьте в Telegram.',fb_need:'Поставьте оценку или напишите текст.',fb_none:'Отзывов пока нет.',fb_del:'Удалить',
+ h_title:'Как пользоваться',h_data:'Данные',h_export:'Экспорт всех данных (.json)',h_import:'Импорт (.json)',h_reset:'Вернуть примерные данные',h_reset_q:'Все введённые данные будут удалены. Продолжить?',h_imported:'Импортировано.',h_badfile:'Неверный файл.',
+ h_store:'Данные хранятся только в этом браузере на этом компьютере. Другой сотрудник на другом компьютере видит свою копию. В рабочей версии все данные будут на общем сервере.',
+ h_steps:['Впишите своё имя вверху — все записи сохраняются под этим именем.','«Главная панель»: состояние 6 котлов, баланс пара и рекомендации. Попробуйте изменить статус котла — панель сразу подскажет, что делать.','«Сменный журнал»: вводите показания при обходе. Значение вне нормы подсвечивается красным и создаёт предупреждение. Здесь же — передача смены.','«Аварии и события»: примите аварию и выполните повторный пуск по чек-листу. Кнопка «Тест» создаёт случайную аварию.','«Химия воды»: результаты лаборатории; платформа подскажет, можно ли подавать конденсат в деаэратор.','«Оборудование», «Персонал»: просроченные осмотры и удостоверения.','«Отчёты»: суточный/месячный расчёт, сравнение своего пара с паром ТЭЦ, печать.','«Оставить отзыв»: напишите мнение и отправьте файл.']
+}};
+
+const DOC_DATA=[
+ [{uz:'Hozirgi bugʻ manbai',ru:'Текущий источник пара'},{uz:'Fargʻona TEC',ru:'Ферганская ТЭЦ'}],
+ [{uz:'Texnologiya va UZX uchun bugʻ (1,4 MPa, 300 °C)',ru:'Пар на технологию и ОЗХ (1,4 МПа, 300 °C)'},'140,5 t/h'],
+ [{uz:'PT-601 turbinasi va yangi qurilmalar uchun bugʻ (4,0 MPa, 420 °C)',ru:'Пар на турбопривод ПТ-601 и новые установки (4,0 МПа, 420 °C)'},'36,6 t/h'],
+ [{uz:'Qozonxona oʻz ehtiyoji (0,2 MPa, 170 °C)',ru:'Собственные нужды котельной (0,2 МПа, 170 °C)'},'10,7 t/h'],
+ [{uz:'Maksimal umumiy talab',ru:'Максимальная суммарная нагрузка'},'187,7 t/h · 152,8 MW'],
+ [{uz:'Qozonlar',ru:'Котлы'},{uz:'3 × 100 t/soat (SD) + 3 × 25 t/soat (VD); har guruhda 2 ishchi + 1 rezerv',ru:'3 × 100 т/ч (СД) + 3 × 25 т/ч (ВД); в каждой группе 2 рабочих + 1 резервный'}],
+ [{uz:'Oʻrnatilgan quvvat',ru:'Установленная мощность'},'375 t/h · 305,3 MW'],
+ [{uz:'Qozonlar FIK',ru:'КПД котлов'},'90 %'],
+ [{uz:'Yoqilgʻi',ru:'Топливо'},{uz:'Tabiiy gaz (asosiy), mazut M100 (avariya)',ru:'Природный газ (основное), мазут М100 (аварийное)'}],
+ [{uz:'Gaz sarfi',ru:'Расход газа'},'17 985,4 nm³/h · 149 231,7 ×10³ nm³/yil'],
+ [{uz:'Kimyoviy suv tayyorlash',ru:'Химводоподготовка'},'306,31 m³/h (276,31 + 30)'],
+ [{uz:'Tutun quvurlari',ru:'Дымовые трубы'},'2 × 50 m'],
+ [{uz:'Xodimlar soni',ru:'Численность персонала'},'39'],
+ [{uz:'Elektr quvvati / yillik sarf',ru:'Электрическая мощность / годовое потребление'},'5 843,2 kW · 13 319,7 MWh'],
+ [{uz:'Avariya signali',ru:'Аварийная сигнализация'},{uz:'Operatorlikka bitta umumiy «Avariya» signali; maʼlumotlar zavod ATBT ga RS-485 / Modbus RTU orqali',ru:'Один общий сигнал «Авария» в операторную; данные в АСУ ТП по RS-485 / Modbus RTU'}]
+];
+const ISSUES=[
+ {s:'bad',uz:'Qozon barabanida suv sathi pasayishi/oshishi boʻyicha yoqilgʻini avtomatik uzish himoyasi roʻyxatda yoʻq (bugʻ qozoni uchun eng muhim himoya). Tutun soʻrgich/ventilyator toʻxtashi va elektr uzilishi ham yoʻq. «v» bandi tushib qolgan.',ru:'В перечне защит отсутствует отсечка топлива по понижению/повышению уровня воды в барабане (важнейшая защита парового котла), а также по останову дымососа/вентилятора и исчезновению питания. Пропущен пункт «в».'},
+ {s:'bad',uz:'Boshqa loyihadan koʻchirilgan matn: yongʻin gidrantlari «internat» (maktab-internat) suv tarmogʻida; asboblar roʻyxatida «chillerlar» va «qozondan chiqishdagi suv harorati» (bu suv isitish qozonxonasiga xos).',ru:'Текст скопирован из другого проекта: пожарные гидранты на сети водоснабжения «интерната»; в перечне приборов — «чиллеры» и «температура воды на выходе из котлов» (характерно для водогрейной котельной).'},
+ {s:'bad',uz:'Ichki eslatmada gaz hisobi «1 ta VD + 1 ta SD qozon» uchun (125 t/soat) — bu 187,7 t/soat talabni qoplamaydi. Bir tonna bugʻga gaz: ilovada 79–85 nm³, asosiy matnda 95,8 nm³. Yillik soatlar: 8760 va ~8300.',ru:'Во вложенной записке газ рассчитан на «1 котёл ВД + 1 котёл СД» (125 т/ч) — это не покрывает 187,7 т/ч. Газ на 1 т пара: во вложении 79–85 нм³, в основном тексте 95,8 нм³. Часов в году: 8760 и ~8300.'},
+ {s:'bad',uz:'Utilizator qozonlardan 23 t/soat bugʻ asosiy bugʻ balansida hisobga olinmagan; jadvalda bugʻ «m³» da, E-451/E-503 qatori boʻsh; «gaz sarfi 1000 nm³/soat gacha kamayadi» — aslida «taxminan 1000 ga».',ru:'23 т/ч пара от котлов-утилизаторов не учтены в основном балансе; в таблице пар в «м³», строка Е-451/Е-503 пустая; «расход газа уменьшится до 1000 нм³/ч» — фактически «примерно на 1000».'},
+ {s:'warn',uz:'Mazut (avariya yoqilgʻisi) deyarli loyihalanmagan: rezervuarlar, isitish, nasoslar, yillik zaxira yoʻq. Ilovada «qishda 12 301 kg/soat» — asosiy matnda esa faqat avariya holati uchun.',ru:'Мазутное хозяйство практически не проработано: нет резервуаров, подогрева, насосов, запаса. Во вложении «12 301 кг/ч в зимний период», а в основном тексте — только аварийное топливо.'},
+ {s:'warn',uz:'Isitish uchun 138,3 t/soat bugʻ koʻrsatilgan, lekin berilgan isitish yuklamalari atigi 773 + 400 kVt (~2 t/soat).',ru:'На теплоснабжение указано 138,3 т/ч пара, а приведённые нагрузки — всего 773 + 400 кВт (~2 т/ч).'},
+ {s:'warn',uz:'Gaz sizishi signali va ichki yongʻin kranlari «xona» uchun yozilgan, qozonlar esa ochiq havoda.',ru:'Сигнализация загазованности и внутренние пожарные краны описаны для «помещения», а котлы — открытой установки.'},
+ {s:'warn',uz:'Elektr taʼminoti faqat 220/380 V; 5,8 MVt quvvatli katta taʼminot nasoslari va ventilyatorlar odatda 6–10 kV talab qiladi.',ru:'Электроснабжение только 220/380 В; крупным питательным насосам и дутьевым вентиляторам при 5,8 МВт обычно нужно 6–10 кВ.'},
+ {s:'warn',uz:'Faqat bitta umumiy «Avariya» signali va RS-485 / Modbus RTU — operator sababni koʻrmaydi; neft zavodi uchun eskirgan (Modbus TCP / OPC UA tavsiya etiladi). Bu platforma aynan shu muammoni hal qilishga qaratilgan.',ru:'Только один общий сигнал «Авария» и RS-485 / Modbus RTU — оператор не видит причину; для НПЗ устарело (рекомендуется Modbus TCP / OPC UA). Эта платформа как раз решает эту проблему.'},
+ {s:'mute',uz:'Birliklar xatosi: «kkal/kg» (kkal/nm³ boʻlishi kerak), «MVt/yil» (MVt·soat/yil). Barcha bugʻ turlari bitta koeffitsient (0,814 MVt / t/soat) bilan hisoblangan.',ru:'Ошибки единиц: «ккал/кг» (должно быть ккал/нм³), «МВт/год» (МВт·ч/год). Все виды пара пересчитаны одним коэффициентом (0,814 МВт на т/ч).'},
+ {s:'mute',uz:'Imlo xatolari: «ЭКОТНОМИЧЕСКИЕ», «водоподготови», «отовление», «емкосных», «располаются», «осуществляете», «Саноатконтексназорат», «трех 3 штук»; mundarijada «ХИМИЧЕСКАЯ \\s».',ru:'Опечатки: «ЭКОТНОМИЧЕСКИЕ», «водоподготови», «отовление», «емкосных», «располаются», «осуществляете», «Саноатконтексназорат», «трех 3 штук»; в оглавлении «ХИМИЧЕСКАЯ \\s».'}
+];
+
+/* ============ HELPERS ============ */
+let S, FLASH='';
+const $=id=>document.getElementById(id);
+function t(k){const v=I18N[S.lang][k];return v===undefined?(I18N.ru[k]??k):v}
+function tf(k,o){return t(k).replace(/\{(\w+)\}/g,(m,x)=>o[x])}
+function L(o){return o==null?'':(typeof o==='object'?(o[S.lang]??o.ru):String(o))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(n,d=1){if(n===''||n==null||isNaN(n))return '—';return Number(n).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function pad(n){return String(n).padStart(2,'0')}
+function fmtTs(iso){const d=new Date(iso);return pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+function fmtD(s){if(!s)return '—';const [y,m,d]=s.split('-');return d+'.'+m+'.'+y}
+function isoDate(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return isoDate(d)}
+function hoursAgo(h){return new Date(Date.now()-h*3600e3).toISOString()}
+function daysTo(s){const a=new Date(isoDate(new Date())+'T00:00:00'),b=new Date(s+'T00:00:00');return Math.round((b-a)/864e5)}
+function isToday(iso){return isoDate(new Date(iso))===isoDate(new Date())}
+function num(v){if(v===''||v==null)return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n}
+function out(v,lim){return v!=null&&lim&&(v<lim[0]||v>lim[1])}
+function grpOf(id){return S.boilers.find(b=>b.id===id)?.g||'sd'}
+function causeName(k){const c=CAUSES.find(x=>x.k===k);return c?L(c):k}
+function nextId(){return (S.events.reduce((m,e)=>Math.max(m,e.id),0)||0)+1}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const IN_FRAME=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+function toast(m){let d=$('toast');if(!d){d=document.createElement('div');d.id='toast';d.className='toast';document.body.appendChild(d)}d.textContent=m;d.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>d.classList.remove('on'),4000)}
+function needUser(){if(S.user)return true;toast(t('ask_name'));const u=$('u_name');if(u){u.focus();u.classList.add('need')}return false}
+function download(name,text,type){if(IN_FRAME){showText(name,text);return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* ============ SAMPLE DATA ============ */
+function seed(lang){
+ const eq=(id,name,insp,every,nd)=>({id,name,insp,every,next:addDays(nd),last:addDays(nd-every),by:''});
+ return {v:1,lang:lang||'uz',user:'',
+  boilers:[{id:'K-1',g:'sd',status:'work'},{id:'K-2',g:'sd',status:'work'},{id:'K-3',g:'sd',status:'reserve'},{id:'K-4',g:'vd',status:'trip'},{id:'K-5',g:'vd',status:'work'},{id:'K-6',g:'vd',status:'reserve'}],
+  demand:{sd:140.5,vd:36.6,own:10.7},waste:false,fuel:'gas',
+  prices:{gas:1500000,mazut:3000000,steam:250000},
+  readings:[
+   {ts:hoursAgo(1.2),shift:'1',by:'Karimov A.',boiler:'K-1',P:1.38,T:298,level:5,flue:152,vac:35,gasP:22,note:''},
+   {ts:hoursAgo(1.1),shift:'1',by:'Karimov A.',boiler:'K-2',P:1.36,T:296,level:-10,flue:191,vac:32,gasP:21,note:''},
+   {ts:hoursAgo(1.0),shift:'1',by:'Karimov A.',boiler:'K-5',P:3.95,T:418,level:0,flue:148,vac:38,gasP:24,note:''}
+  ],
+  events:[
+   {id:1,ts:hoursAgo(30),boiler:'K-2',cause:'gas_p_low',kind:'alarm',status:'closed',note:'',ackBy:'Karimov A.',ackTs:hoursAgo(29.9),fix:'Gaz filtri tozalandi / Очищен газовый фильтр',closedBy:'Rahimov B.',closedTs:hoursAgo(29),by:'Karimov A.'},
+   {id:2,ts:hoursAgo(1.1),boiler:'K-2',cause:'reading',kind:'warn',status:'active',note:'Chiqib ketuvchi gazlar harorati / Температура уходящих газов = 191 °C (110–180)',by:'Karimov A.'},
+   {id:3,ts:hoursAgo(0.4),boiler:'K-4',cause:'flame',kind:'alarm',status:'active',note:'',by:'—'}
+  ],
+  handovers:[{ts:hoursAgo(9),shift:'3',from:'Toshmatov S.',to:'Karimov A.',note:'K-3 issiq rezervda. / K-3 в горячем резерве.',open:0}],
+  water:[
+   {ts:hoursAgo(3),point:'feed_sd',hard:4,o2:18,ph:9.0,oil:0.3,by:'Yusupova D.',note:''},
+   {ts:hoursAgo(3),point:'feed_vd',hard:2,o2:12,ph:9.1,oil:0.2,by:'Yusupova D.',note:''},
+   {ts:hoursAgo(2),point:'cond',hard:6,o2:null,ph:8.4,oil:0.9,by:'Yusupova D.',note:''}
+  ],
+  equipment:[
+   eq('K-1',{uz:'Bugʻ qozoni 100 t/soat',ru:'Паровой котёл 100 т/ч'},{uz:'Tashqi koʻrik',ru:'Наружный осмотр'},365,-5),
+   eq('K-2',{uz:'Bugʻ qozoni 100 t/soat',ru:'Паровой котёл 100 т/ч'},{uz:'Tashqi koʻrik',ru:'Наружный осмотр'},365,20),
+   eq('K-3',{uz:'Bugʻ qozoni 100 t/soat',ru:'Паровой котёл 100 т/ч'},{uz:'Ichki koʻrik',ru:'Внутренний осмотр'},1460,150),
+   eq('K-4',{uz:'Bugʻ qozoni 25 t/soat',ru:'Паровой котёл 25 т/ч'},{uz:'Tashqi koʻrik',ru:'Наружный осмотр'},365,40),
+   eq('K-5',{uz:'Bugʻ qozoni 25 t/soat',ru:'Паровой котёл 25 т/ч'},{uz:'Gidravlik sinov',ru:'Гидравлическое испытание'},2920,200),
+   eq('K-6',{uz:'Bugʻ qozoni 25 t/soat',ru:'Паровой котёл 25 т/ч'},{uz:'Tashqi koʻrik',ru:'Наружный осмотр'},365,12),
+   eq('D-1',{uz:'Termik deaerator',ru:'Термический деаэратор'},{uz:'Tashqi koʻrik',ru:'Наружный осмотр'},365,90),
+   eq('PN-1',{uz:'Taʼminot nasosi',ru:'Питательный насос'},{uz:'Vibratsiya va podshipniklar tekshiruvi',ru:'Контроль вибрации и подшипников'},90,3),
+   eq('PN-2',{uz:'Taʼminot nasosi',ru:'Питательный насос'},{uz:'Vibratsiya va podshipniklar tekshiruvi',ru:'Контроль вибрации и подшипников'},90,-2),
+   eq('ROU-1',{uz:'Reduksion-sovutish qurilmasi',ru:'Редукционно-охладительная установка'},{uz:'Saqlash klapanini tekshirish',ru:'Проверка предохранительного клапана'},180,45),
+   eq('DT-1',{uz:'Tutun quvuri 50 m (100 t/soat guruhi)',ru:'Дымовая труба 50 м (группа 100 т/ч)'},{uz:'Tashqi koʻrik',ru:'Наружный осмотр'},365,250),
+   eq('F-1',{uz:'KTS filtri',ru:'Фильтр ХВП'},{uz:'Regeneratsiya / yuklamani tekshirish',ru:'Регенерация / проверка загрузки'},30,7),
+   eq('GQ-1',{uz:'Qozonxona gaz quvuri',ru:'Газопровод котельной'},{uz:'Germetiklikni tekshirish',ru:'Проверка герметичности'},30,10),
+   eq('GA-1',{uz:'Gaz analizatorlari (NKPR)',ru:'Газоанализаторы (НКПР)'},{uz:'Kalibrovka',ru:'Калибровка'},180,-10)
+  ],
+  staff:[
+   {name:'Karimov A.',role:'op',cert:'boiler',exp:addDays(210)},
+   {name:'Karimov A.',role:'op',cert:'gas',exp:addDays(18)},
+   {name:'Rahimov B.',role:'head',cert:'labor',exp:addDays(300)},
+   {name:'Toshmatov S.',role:'op',cert:'boiler',exp:addDays(-12)},
+   {name:'Yusupova D.',role:'chem',cert:'labor',exp:addDays(120)},
+   {name:'Nazarov I.',role:'elec',cert:'elec',exp:addDays(25)},
+   {name:'Ergashev O.',role:'mach',cert:'labor',exp:addDays(160)},
+   {name:'Qodirov J.',role:'kip',cert:'gas',exp:addDays(-3)}
+  ],
+  feedback:[]
+ };
+}
+function loadState(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return seed()}
+
+/* ============ CALCULATIONS ============ */
+function balance(){
+ const r={};
+ for(const g of ['sd','vd']){
+  const bs=S.boilers.filter(b=>b.g===g), work=bs.filter(b=>b.status==='work'), cap=work.length*GROUP[g].cap;
+  const waste=(g==='sd'&&S.waste)?WASTE:0;
+  const demand=g==='sd'?(+S.demand.sd||0)+(+S.demand.own||0):(+S.demand.vd||0);
+  const need=Math.max(0,demand-waste), produced=Math.min(need,cap), deficit=Math.max(0,need-cap);
+  const load=cap?Math.min(1,need/cap):0;
+  const n1=(cap-(work.length?GROUP[g].cap:0))>=need;
+  const reserve=bs.filter(b=>b.status==='reserve');
+  const level=deficit>0.001?'bad':(!n1||load>0.9?'warn':'ok');
+  r[g]={bs,work,cap,waste,demand,need,produced,deficit,load,n1,reserve,level};
+ }
+ const steam=r.sd.produced+r.vd.produced, gas=steam*GAS_PER_T;
+ return {...r,steam,mw:steam*MW_PER_T,gas,mazut:gas*LHV_GAS/LHV_MAZUT};
+}
+function recText(r){
+ const ids=r.reserve.map(b=>b.id).join(', ');
+ if(r.level==='bad')return r.reserve.length?tf('rec_start',{d:fmt(r.deficit),b:ids}):tf('rec_none',{d:fmt(r.deficit)});
+ if(!r.n1)return r.reserve.length?tf('rec_n1_res',{b:r.reserve[0].id}):t('rec_n1_none');
+ if(r.load>0.9)return t('rec_high');
+ return t('rec_ok');
+}
+function eqState(e){const d=daysTo(e.next);return d<0?'bad':(d<=30?'warn':'ok')}
+function sfState(s){const d=daysTo(s.exp);return d<0?'bad':(d<=30?'warn':'ok')}
+function waterBad(w){const lim=WLIM[w.point]||{};return WFIELDS.some(f=>out(w[f.k],lim[f.k]))}
+function lastCond(){return S.water.filter(w=>w.point==='cond').sort((a,b)=>b.ts.localeCompare(a.ts))[0]}
+function openEvents(){return S.events.filter(e=>e.status!=='closed')}
+
+/* ============ LAYOUT ============ */
+const PAGES=['dash','shift','events','water','equip','staff','reports','doc','feedback','help'];
+function route(){const h=location.hash.replace('#','');return PAGES.includes(h)?h:'dash'}
+function render(){
+ const p=route();
+ document.documentElement.lang=S.lang==='ru'?'ru':'uz';
+ document.title=t('app')+' — '+t('nav_'+p);
+ const cnt={events:openEvents().length,equip:S.equipment.filter(e=>eqState(e)==='bad').length,staff:S.staff.filter(s=>sfState(s)==='bad').length};
+ const nav=PAGES.map(k=>`<a href="#${k}" class="${k===p?'on':''}"><span>${t('nav_'+k)}</span>${cnt[k]?`<span class="cnt">${cnt[k]}</span>`:''}</a>`).join('');
+ $('app').innerHTML=`<div class="layout"><aside><div class="brand"><b>${t('app')}</b><small>${t('sub')}</small></div><nav>${nav}</nav></aside>
+ <main><div class="top"><h1>${t('nav_'+p)}</h1><div class="tools">
+  <label style="margin:0">${t('user')}</label><input id="u_name" style="width:190px" value="${esc(S.user)}" placeholder="${t('user_ph')}" onchange="S.user=this.value.trim();this.classList.remove('need');save()">
+  <span class="lang"><button class="${S.lang==='uz'?'on':''}" onclick="setLang('uz')">Oʻzbekcha</button> <button class="${S.lang==='ru'?'on':''}" onclick="setLang('ru')">Русский</button></span>
+ </div></div>
+ <div class="banner">${t('banner')}</div>
+ ${FLASH?`<div class="card" style="background:var(--okb);border-color:#bfe3c9">${FLASH}</div>`:''}
+ ${PAGE_FN[p]()}</main></div>`;
+ FLASH='';
+ if(p==='shift')updPh();
+}
+function setLang(l){S.lang=l;save();render()}
+function flash(html){FLASH=html}
+
+/* ============ PAGE: DASHBOARD ============ */
+function page_dash(){
+ const b=balance(), open=openEvents(), alarms=open.filter(e=>e.kind==='alarm').length;
+ const over=S.equipment.filter(e=>eqState(e)==='bad').length, lc=lastCond(), lcBad=lc&&waterBad(lc);
+ const kpis=`<div class="kpis">
+  <div class="kpi ${b.sd.level==='bad'||b.vd.level==='bad'?'bad':''}"><small>${t('kpi_steam')}</small><b>${fmt(b.steam)}</b> ${t('th')}</div>
+  <div class="kpi"><small>${t('kpi_heat')}</small><b>${fmt(b.mw)}</b> ${S.lang==='ru'?'МВт':'MVt'}</div>
+  ${S.fuel==='gas'?`<div class="kpi"><small>${t('kpi_gas')}</small><b>${fmt(b.gas,0)}</b> ${S.lang==='ru'?'нм³/ч':'nm³/soat'}</div>`:`<div class="kpi warn"><small>${t('kpi_mazut')}</small><b>${fmt(b.mazut,0)}</b> ${S.lang==='ru'?'кг/ч':'kg/soat'}</div>`}
+  <div class="kpi ${alarms?'bad':(open.length?'warn':'')}"><small>${t('kpi_alarms')}</small><b>${open.length}</b></div>
+  <div class="kpi ${over?'bad':''}"><small>${t('kpi_overdue')}</small><b>${over}</b></div>
+  <div class="kpi ${lcBad?'bad':''}"><small>${t('kpi_cond')}</small><b style="font-size:16px">${lc?(lcBad?t('w_badv'):t('w_okv')):'—'}</b></div>
+ </div>`;
+ const grp=g=>{const r=b[g];return `<div class="card grp ${r.level}"><div class="grp-h"><h3>${t('grp_'+g)}</h3><span class="badge ${r.level}">${t('lvl_'+r.level)}</span></div>
+  <div class="row"><span>${t('demand')}</span><b>${fmt(r.demand)} ${t('th')}</b></div>
+  ${r.waste?`<div class="row"><span>${t('waste_steam')}</span><b>− ${fmt(r.waste)} ${t('th')}</b></div>`:''}
+  <div class="row"><span>${t('need')}</span><b>${fmt(r.need)} ${t('th')}</b></div>
+  <div class="row"><span>${t('cap_work')}</span><b>${fmt(r.cap,0)} ${t('th')} (${r.work.map(x=>x.id).join(', ')||'—'})</b></div>
+  <div class="row"><span>${t('load')}</span><b>${r.cap?fmt(r.load*100,0)+' %':'—'}</b></div>
+  <div class="row"><span>${t('n1')}</span><b>${r.n1?t('yes'):t('no')}</b></div>
+  <div class="rec">${recText(r)}</div></div>`};
+ const cards=S.boilers.map(x=>{const r=b[x.g],ld=x.status==='work'?Math.round(r.load*100):0;
+  return `<div class="boiler st-${x.status}"><div class="b-h"><b>${x.id}</b><small>${GROUP[x.g].cap} ${t('th')} · ${GROUP[x.g].p} ${S.lang==='ru'?'МПа':'MPa'} · ${GROUP[x.g].t} °C</small></div>
+  <select style="margin-top:8px" onchange="setStatus('${x.id}',this.value)">${STATUSES.map(s=>`<option value="${s}" ${s===x.status?'selected':''}>${t('st_'+s)}</option>`).join('')}</select>
+  <div class="bar"><i style="width:${ld}%"></i></div><small>${t('load')}: ${ld} %</small></div>`}).join('');
+ return kpis+`<div class="grid g2">${grp('sd')}${grp('vd')}</div>
+ <div class="card"><h2>${t('boilers')}</h2><div class="boilers">${cards}</div></div>
+ <div class="card"><h2>${t('mode')}</h2><div class="form">
+  <div><label>${t('d_sd')}</label><input type="number" step="0.1" value="${S.demand.sd}" onchange="setDemand('sd',this.value)"></div>
+  <div><label>${t('d_own')}</label><input type="number" step="0.1" value="${S.demand.own}" onchange="setDemand('own',this.value)"></div>
+  <div><label>${t('d_vd')}</label><input type="number" step="0.1" value="${S.demand.vd}" onchange="setDemand('vd',this.value)"></div>
+  <div><label>${t('fuel')}</label><select onchange="S.fuel=this.value;save();render()"><option value="gas" ${S.fuel==='gas'?'selected':''}>${t('fuel_gas')}</option><option value="mazut" ${S.fuel==='mazut'?'selected':''}>${t('fuel_mazut')}</option></select></div>
+  <div class="wide"><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px"><input type="checkbox" ${S.waste?'checked':''} onchange="S.waste=this.checked;save();render()"> ${t('waste_toggle')}</label></div>
+ </div><div class="note">${t('calc_note')}</div></div>`;
+}
+function setDemand(k,v){const n=num(v);S.demand[k]=n==null?0:Math.max(0,n);save();render()}
+function setStatus(id,st){
+ const bo=S.boilers.find(b=>b.id===id);if(!bo||bo.status===st)return;
+ if(st==='trip'){openAlarmForm(id);render();return}
+ const prev=bo.status;bo.status=st;
+ S.events.push({id:nextId(),ts:new Date().toISOString(),boiler:id,cause:'status',kind:'info',status:'closed',note:t('st_'+prev)+' → '+t('st_'+st),by:S.user||'—'});
+ save();render();
+}
+
+/* ============ PAGE: SHIFT LOG ============ */
+function page_shift(){
+ const rows=[...S.readings].sort((a,b)=>b.ts.localeCompare(a.ts)).slice(0,40);
+ const first=S.boilers[0].id;
+ const tbl=rows.length?`<div class="tablewrap"><table><tr><th>${t('time')}</th><th>${t('shift')}</th><th>${t('boiler')}</th>${RFIELDS.map(f=>`<th class="num">${L(f.n)}, ${L(f.u)}</th>`).join('')}<th>${t('by')}</th><th>${t('note')}</th></tr>
+  ${rows.map(r=>{const lim=LIM[grpOf(r.boiler)];return `<tr><td>${fmtTs(r.ts)}</td><td>${esc(r.shift)}</td><td><b>${esc(r.boiler)}</b></td>${RFIELDS.map(f=>`<td class="num ${out(r[f.k],lim[f.k])?'badv':''}">${r[f.k]==null?'—':fmt(r[f.k],f.s<1?2:0)}</td>`).join('')}<td>${esc(r.by)}</td><td>${esc(r.note)}</td></tr>`}).join('')}</table></div>`:`<p class="muted">${t('rd_none')}</p>`;
+ const hos=[...S.handovers].sort((a,b)=>b.ts.localeCompare(a.ts)).slice(0,20);
+ return `<div class="card"><h2>${t('rd_title')}</h2><div class="form">
+  <div><label>${t('boiler')}</label><select id="r_boiler" onchange="updPh()">${S.boilers.map(b=>`<option value="${b.id}">${b.id} — ${t('st_'+b.status)}</option>`).join('')}</select></div>
+  <div><label>${t('shift')}</label><select id="r_shift"><option>1</option><option>2</option><option>3</option></select></div>
+  ${RFIELDS.map(f=>`<div><label>${L(f.n)}, ${L(f.u)}</label><input id="r_${f.k}" type="number" step="${f.s}"></div>`).join('')}
+  <div class="wide"><label>${t('note')}</label><input id="r_note"></div>
+  <div><button onclick="saveReading()">${t('save')}</button></div></div>
+  <div class="note" id="r_norm"></div></div>
+ <div class="card"><h2>${t('rd_last')}</h2>${tbl}</div>
+ <div class="card"><h2>${t('ho_title')}</h2><div class="form">
+  <div><label>${t('shift')}</label><select id="h_shift"><option>1</option><option>2</option><option>3</option></select></div>
+  <div><label>${t('ho_from')}</label><input id="h_from" value="${esc(S.user)}"></div>
+  <div><label>${t('ho_to')}</label><input id="h_to"></div>
+  <div class="wide"><label>${t('note')}</label><textarea id="h_note"></textarea></div>
+  <div><button onclick="saveHandover()">${t('save')}</button></div></div>
+  <h3 style="margin:16px 0 8px">${t('ho_list')}</h3>
+  ${hos.length?`<div class="tablewrap"><table><tr><th>${t('time')}</th><th>${t('shift')}</th><th>${t('ho_from')}</th><th>${t('ho_to')}</th><th class="num">${t('ho_open')}</th><th>${t('note')}</th></tr>${hos.map(h=>`<tr><td>${fmtTs(h.ts)}</td><td>${esc(h.shift)}</td><td>${esc(h.from)}</td><td>${esc(h.to)}</td><td class="num">${h.open}</td><td>${esc(h.note)}</td></tr>`).join('')}</table></div>`:''}
+ </div>`;
+}
+function updPh(){
+ const el=$('r_boiler');if(!el)return;const lim=LIM[grpOf(el.value)];
+ RFIELDS.forEach(f=>{$('r_'+f.k).placeholder=lim[f.k][0]+' … '+lim[f.k][1]});
+ $('r_norm').textContent=t('norm')+': '+RFIELDS.map(f=>L(f.n)+' '+lim[f.k][0]+'…'+lim[f.k][1]+' '+L(f.u)).join('; ');
+}
+function saveReading(){
+ if(!needUser())return;
+ const boiler=$('r_boiler').value,r={ts:new Date().toISOString(),shift:$('r_shift').value,by:S.user,boiler,note:$('r_note').value.trim()};
+ let any=false;RFIELDS.forEach(f=>{r[f.k]=num($('r_'+f.k).value);if(r[f.k]!=null)any=true});
+ if(!any){toast(t('rd_need'));return}
+ S.readings.push(r);
+ const lim=LIM[grpOf(boiler)],bad=RFIELDS.filter(f=>out(r[f.k],lim[f.k]));
+ if(bad.length){
+  const txt=bad.map(f=>L(f.n)+' = '+r[f.k]+' '+L(f.u)+' ('+lim[f.k][0]+'–'+lim[f.k][1]+')').join('; ');
+  S.events.push({id:nextId(),ts:r.ts,boiler,cause:'reading',kind:'warn',status:'active',note:txt,by:S.user});
+  flash(t('rd_saved')+' <b style="color:var(--bad)">'+t('rd_out')+'</b> '+esc(txt));
+ }else flash(t('rd_saved'));
+ save();render();
+}
+function saveHandover(){
+ if(!needUser())return;
+ const to=$('h_to').value.trim();if(!to){toast(t('ho_need'));return}
+ S.handovers.push({ts:new Date().toISOString(),shift:$('h_shift').value,from:$('h_from').value.trim()||S.user,to,note:$('h_note').value.trim(),open:openEvents().length});
+ flash(t('rd_saved'));save();render();
+}
+
+/* ============ PAGE: EVENTS ============ */
+function evCause(e){return e.cause==='reading'?t('from_reading'):(e.cause==='status'?t('st_changed'):causeName(e.cause))}
+function page_events(){
+ const open=openEvents().sort((a,b)=>(a.kind==='alarm'?0:1)-(b.kind==='alarm'?0:1)||b.ts.localeCompare(a.ts));
+ const act=e=>{
+  if(e.status==='active')return `<button onclick="ackEvent(${e.id})">${t('ack')}</button>`;
+  if(e.kind==='alarm')return `<button onclick="openRestart(${e.id})">${t('restart')}</button>`;
+  return `<button onclick="closeWarn(${e.id})">${t('close')}</button>`;
+ };
+ const cardsH=open.length?open.map(e=>`<div class="alarm ${e.kind==='warn'?'warnk':''}"><div class="ah"><div><b>${esc(e.boiler)}</b> · ${esc(evCause(e))} <span class="badge ${e.kind==='alarm'?'bad':'warn'}">${t('k_'+e.kind)}</span> <span class="badge ${e.status==='active'?'bad':'info'}">${t('s_'+e.status)}</span></div><span class="muted">${fmtTs(e.ts)}</span></div>
+  ${e.note?`<div style="margin-top:6px">${esc(e.note)}</div>`:''}
+  ${e.ackBy?`<div class="muted" style="margin-top:4px">${t('ack_by')}: ${esc(e.ackBy)} · ${fmtTs(e.ackTs)}</div>`:''}
+  <div class="actions" style="margin-top:8px">${act(e)}</div></div>`).join(''):`<p class="muted">${t('ev_none')}</p>`;
+ const hist=[...S.events].sort((a,b)=>b.ts.localeCompare(a.ts)).slice(0,60);
+ return `<div class="card"><div class="actions"><button class="danger" onclick="openAlarmForm()">${t('ev_new')}</button><button class="sec" onclick="simAlarm()">${t('ev_sim')}</button></div>
+ <div class="note">${t('ck_doc')}</div></div>
+ <div class="card"><h2>${t('ev_active')}</h2>${cardsH}</div>
+ <div class="card"><h2>${t('ev_hist')}</h2><div class="tablewrap"><table><tr><th>${t('time')}</th><th>${t('boiler')}</th><th>${t('kind')}</th><th>${t('cause')}</th><th>${t('status')}</th><th>${t('ack_by')}</th><th>${t('fixed')}</th><th>${t('closed_by')}</th></tr>
+ ${hist.map(e=>`<tr><td>${fmtTs(e.ts)}</td><td><b>${esc(e.boiler)}</b></td><td><span class="badge ${e.kind==='alarm'?'bad':(e.kind==='warn'?'warn':'mute')}">${t('k_'+e.kind)}</span></td><td>${esc(evCause(e))}${e.note?`<div class="muted">${esc(e.note)}</div>`:''}</td><td>${t('s_'+e.status)}</td><td>${esc(e.ackBy||'')}</td><td>${esc(e.fix||'')}</td><td>${esc(e.closedBy||'')}${e.closedTs?`<div class="muted">${fmtTs(e.closedTs)}</div>`:''}</td></tr>`).join('')}
+ </table></div></div>`;
+}
+function openAlarmForm(bid){
+ showModal(`<h2>${t('ev_new')}</h2><div class="form">
+ <div><label>${t('boiler')}</label><select id="a_b">${S.boilers.map(b=>`<option ${b.id===bid?'selected':''}>${b.id}</option>`).join('')}</select></div>
+ <div class="wide"><label>${t('cause')}</label><select id="a_c">${CAUSES.map(c=>`<option value="${c.k}">${L(c)}${c.rec?' ('+t('rec_mark')+')':''}</option>`).join('')}</select></div>
+ <div class="wide"><label>${t('note')}</label><input id="a_n"></div></div>
+ <div class="actions" style="margin-top:14px"><button class="danger" onclick="createAlarm($('a_b').value,$('a_c').value,$('a_n').value)">${t('save')}</button><button class="sec" onclick="closeModal()">${t('cancel')}</button></div>`);
+}
+function createAlarm(bid,cause,note){
+ if(!needUser())return;
+ const bo=S.boilers.find(b=>b.id===bid);if(bo)bo.status='trip';
+ S.events.push({id:nextId(),ts:new Date().toISOString(),boiler:bid,cause,kind:'alarm',status:'active',note:(note||'').trim(),by:S.user});
+ closeModal();save();location.hash='#events';render();
+}
+function simAlarm(){
+ const w=S.boilers.filter(b=>b.status==='work');if(!w.length)return;
+ const bo=w[Math.floor(Math.random()*w.length)],c=CAUSES[Math.floor(Math.random()*(CAUSES.length-1))];
+ bo.status='trip';S.events.push({id:nextId(),ts:new Date().toISOString(),boiler:bo.id,cause:c.k,kind:'alarm',status:'active',note:'TEST',by:'—'});
+ save();render();
+}
+function ackEvent(id){if(!needUser())return;const e=S.events.find(x=>x.id===id);e.status='ack';e.ackBy=S.user;e.ackTs=new Date().toISOString();save();render()}
+function closeWarn(id){if(!needUser())return;showModal(`<h2>${t('close')}</h2><label>${t('close_note')}</label><textarea id="cw_n"></textarea><div class="actions" style="margin-top:14px"><button onclick="doCloseWarn(${id})">${t('save')}</button><button class="sec" onclick="closeModal()">${t('cancel')}</button></div>`)}
+function doCloseWarn(id){const n=$('cw_n').value;closeModal();const e=S.events.find(x=>x.id===id);e.status='closed';e.fix=n.trim();e.closedBy=S.user;e.closedTs=new Date().toISOString();save();render()}
+function openRestart(id){
+ const e=S.events.find(x=>x.id===id);
+ showModal(`<h2>${t('ck_title')} — ${esc(e.boiler)}</h2><p class="muted">${esc(evCause(e))}</p>
+ ${CHECKS.map((c,i)=>`<label class="check" style="color:var(--ink);font-size:14px"><input type="checkbox" id="ck_${i}"> ${L(c)}</label>`).join('')}
+ <div class="form" style="margin-top:12px"><div class="wide"><label>${t('ck_fix')}</label><textarea id="ck_fix"></textarea></div>
+ <div><label>${t('ck_sup')}</label><input id="ck_sup"></div>
+ <div><label>${t('ck_after')}</label><select id="ck_after"><option value="work">${t('st_work')}</option><option value="reserve">${t('st_reserve')}</option><option value="repair">${t('st_repair')}</option></select></div></div>
+ <div class="note">${t('ck_doc')}</div>
+ <div class="actions" style="margin-top:14px"><button onclick="doRestart(${id})">${t('save')}</button><button class="sec" onclick="closeModal()">${t('cancel')}</button></div>`);
+}
+function doRestart(id){
+ const after=$('ck_after').value,fix=$('ck_fix').value.trim(),sup=$('ck_sup').value.trim();
+ const all=CHECKS.every((c,i)=>$('ck_'+i).checked);
+ if((after==='work'&&!all)||!fix||!sup){toast(t('ck_need'));return}
+ if(!needUser())return;
+ const e=S.events.find(x=>x.id===id);e.status='closed';e.fix=fix;e.closedBy=sup;e.closedTs=new Date().toISOString();e.checks=CHECKS.map((c,i)=>$('ck_'+i).checked);
+ const bo=S.boilers.find(b=>b.id===e.boiler);if(bo)bo.status=after;
+ closeModal();save();render();
+}
+function showModal(h){$('modal-box').innerHTML=h;$('modal').classList.remove('hidden')}
+function closeModal(){$('modal').classList.add('hidden')}
+
+/* ============ PAGE: WATER ============ */
+function page_water(){
+ const lc=lastCond(),st=!lc?'unk':(waterBad(lc)?'bad':'ok');
+ const rows=[...S.water].sort((a,b)=>b.ts.localeCompare(a.ts)).slice(0,40);
+ return `<div class="card grp ${st==='bad'?'bad':(st==='ok'?'':'warn')}"><h3>${t('kpi_cond')}</h3><div class="rec">${st==='ok'?t('w_cond_ok'):(st==='bad'?t('w_cond_bad'):t('w_cond_unk'))}${lc?` <span class="muted">(${fmtTs(lc.ts)})</span>`:''}</div></div>
+ <div class="card"><h2>${t('w_title')}</h2><div class="form">
+  <div class="wide"><label>${t('w_point')}</label><select id="w_p">${Object.keys(WPOINTS).map(k=>`<option value="${k}">${L(WPOINTS[k])}</option>`).join('')}</select></div>
+  ${WFIELDS.map(f=>`<div><label>${L(f.n)}${L(f.u)?', '+L(f.u):''}</label><input id="w_${f.k}" type="number" step="0.01"></div>`).join('')}
+  <div class="wide"><label>${t('note')}</label><input id="w_note"></div>
+  <div><button onclick="saveWater()">${t('save')}</button></div></div></div>
+ <div class="card"><h2>${t('w_last')}</h2>${rows.length?`<div class="tablewrap"><table><tr><th>${t('time')}</th><th>${t('w_point')}</th>${WFIELDS.map(f=>`<th class="num">${L(f.n)}</th>`).join('')}<th>${t('w_result')}</th><th>${t('by')}</th></tr>
+ ${rows.map(w=>{const lim=WLIM[w.point]||{},bad=waterBad(w);return `<tr><td>${fmtTs(w.ts)}</td><td>${L(WPOINTS[w.point])}</td>${WFIELDS.map(f=>`<td class="num ${out(w[f.k],lim[f.k])?'badv':''}">${w[f.k]==null?'—':fmt(w[f.k],2)}</td>`).join('')}<td><span class="badge ${bad?'bad':'ok'}">${bad?t('w_badv'):t('w_okv')}</span></td><td>${esc(w.by)}</td></tr>`}).join('')}</table></div>`:`<p class="muted">${t('w_none')}</p>`}</div>
+ <div class="card"><h2>${t('w_norms')}</h2><div class="tablewrap"><table><tr><th>${t('w_point')}</th>${WFIELDS.map(f=>`<th>${L(f.n)}${L(f.u)?', '+L(f.u):''}</th>`).join('')}</tr>
+ ${Object.keys(WLIM).map(k=>`<tr><td>${L(WPOINTS[k])}</td>${WFIELDS.map(f=>{const l=WLIM[k][f.k];return `<td>${l?(l[0]===0?'≤ '+l[1]:l[0]+' – '+l[1]):'—'}</td>`}).join('')}</tr>`).join('')}</table></div><div class="note">${t('w_norm_note')}</div></div>`;
+}
+function saveWater(){
+ if(!needUser())return;
+ const w={ts:new Date().toISOString(),point:$('w_p').value,by:S.user,note:$('w_note').value.trim()};
+ let any=false;WFIELDS.forEach(f=>{w[f.k]=num($('w_'+f.k).value);if(w[f.k]!=null)any=true});
+ if(!any){toast(t('rd_need'));return}
+ S.water.push(w);flash(t('rd_saved')+(waterBad(w)?' <b style="color:var(--bad)">'+t('w_badv')+'</b>':''));save();render();
+}
+
+/* ============ PAGE: EQUIPMENT ============ */
+function page_equip(){
+ const list=[...S.equipment].sort((a,b)=>a.next.localeCompare(b.next));
+ const c={bad:0,warn:0,ok:0};list.forEach(e=>c[eqState(e)]++);
+ return `<div class="kpis"><div class="kpi ${c.bad?'bad':''}"><small>${t('eq_over')}</small><b>${c.bad}</b></div><div class="kpi ${c.warn?'warn':''}"><small>${t('eq_soon')}</small><b>${c.warn}</b></div><div class="kpi"><small>${t('eq_ok')}</small><b>${c.ok}</b></div></div>
+ <div class="card"><h2>${t('eq_title')}</h2><div class="tablewrap"><table><tr><th>ID</th><th>${t('eq_name')}</th><th>${t('eq_insp')}</th><th>${t('eq_every')}</th><th>${t('eq_last')}</th><th>${t('eq_next')}</th><th>${t('status')}</th><th></th></tr>
+ ${list.map(e=>{const s=eqState(e),d=daysTo(e.next);return `<tr><td><b>${esc(e.id)}</b></td><td>${L(e.name)}</td><td>${L(e.insp)}</td><td>${e.every} ${t('eq_days')}</td><td>${fmtD(e.last)}${e.by?`<div class="muted">${esc(e.by)}</div>`:''}</td><td>${fmtD(e.next)}</td><td><span class="badge ${s}">${d<0?tf('eq_late',{n:-d}):tf('eq_left',{n:d})}</span></td><td><button class="small" onclick="eqDone('${e.id}')">${t('eq_done')}</button></td></tr>`}).join('')}
+ </table></div><div class="note">${t('eq_note')}</div></div>`;
+}
+function eqDone(id){if(!needUser())return;const e=S.equipment.find(x=>x.id===id);e.last=isoDate(new Date());e.next=addDays(e.every);e.by=S.user;save();render()}
+
+/* ============ PAGE: STAFF ============ */
+function page_staff(){
+ const list=S.staff.map((s,i)=>({...s,i})).sort((a,b)=>a.exp.localeCompare(b.exp));
+ return `<div class="card"><h2>${t('sf_title')}</h2><div class="tablewrap"><table><tr><th>${t('sf_name')}</th><th>${t('sf_role')}</th><th>${t('sf_cert')}</th><th>${t('sf_exp')}</th><th>${t('status')}</th><th></th></tr>
+ ${list.map(s=>{const st=sfState(s),d=daysTo(s.exp);return `<tr><td><b>${esc(s.name)}</b></td><td>${L(ROLES[s.role])}</td><td>${L(CERTS[s.cert])}</td><td>${fmtD(s.exp)}</td><td><span class="badge ${st}">${st==='bad'?t('sf_expired'):(st==='warn'?t('sf_soon'):t('sf_valid'))}</span> <span class="muted">${d<0?tf('eq_late',{n:-d}):tf('eq_left',{n:d})}</span></td><td><button class="small sec" onclick="delStaff(${s.i})">${t('sf_del')}</button></td></tr>`}).join('')}
+ </table></div><div class="note">${t('sf_note')}</div>
+ <h3 style="margin:16px 0 8px">${t('sf_add')}</h3><div class="form">
+  <div><label>${t('sf_name')}</label><input id="s_n"></div>
+  <div><label>${t('sf_role')}</label><select id="s_r">${Object.keys(ROLES).map(k=>`<option value="${k}">${L(ROLES[k])}</option>`).join('')}</select></div>
+  <div><label>${t('sf_cert')}</label><select id="s_c">${Object.keys(CERTS).map(k=>`<option value="${k}">${L(CERTS[k])}</option>`).join('')}</select></div>
+  <div><label>${t('sf_exp')}</label><input id="s_e" type="date"></div>
+  <div><button onclick="addStaff()">${t('sf_add')}</button></div></div></div>`;
+}
+function addStaff(){const n=$('s_n').value.trim(),e=$('s_e').value;if(!n||!e){toast(t('sf_need'));return}S.staff.push({name:n,role:$('s_r').value,cert:$('s_c').value,exp:e});save();render()}
+function delStaff(i){S.staff.splice(i,1);save();render()}
+
+/* ============ PAGE: REPORTS ============ */
+function page_reports(){
+ const b=balance(),P=S.prices,gas=S.fuel==='gas';
+ const day=h=>{const steam=b.steam*h,gcal=steam*GCAL_PER_T,g=b.gas*h,m=b.mazut*h,tut=gcal/EFF/7;
+  const own=gas?g/1000*P.gas:m/1000*P.mazut,buy=gcal*P.steam;return {steam,gcal,g,m,tut,own,buy,sv:buy-own}};
+ const d=day(24),m=day(720);
+ const row=(lbl,a,c,dd=1,cls='')=>`<tr><td>${lbl}</td><td class="num ${cls}">${fmt(a,dd)}</td><td class="num ${cls}">${fmt(c,dd)}</td></tr>`;
+ const ev=S.events.filter(e=>isToday(e.ts)&&e.kind!=='info');
+ return `<div class="card"><div class="actions noprint" style="justify-content:flex-end">${IN_FRAME?'':`<button onclick="window.print()">${t('rp_print')}</button>`}</div>
+ <h2>${t('rp_title')}</h2><p class="muted">${t('rp_date')}: ${fmtD(isoDate(new Date()))} · ${t('fuel')}: ${gas?t('fuel_gas'):t('fuel_mazut')}</p>
+ <div class="tablewrap"><table><tr><th>${t('rp_item')}</th><th class="num">${t('rp_day')}</th><th class="num">${t('rp_month')}</th></tr>
+ ${row(t('r_steam'),d.steam,m.steam,0)}${row(t('r_heat'),d.gcal,m.gcal,0)}
+ ${gas?row(t('r_gas'),d.g/1000,m.g/1000,1):row(t('r_mazut'),d.m/1000,m.m/1000,1)}
+ ${row(t('r_tut'),d.tut,m.tut,1)}
+ ${row(t('r_cost_own'),d.own/1e6,m.own/1e6,1)}${row(t('r_cost_buy'),d.buy/1e6,m.buy/1e6,1)}
+ <tr><td><b>${t('r_save')}</b></td><td class="num"><b style="color:${d.sv>=0?'var(--ok)':'var(--bad)'}">${fmt(d.sv/1e6,1)}</b></td><td class="num"><b style="color:${m.sv>=0?'var(--ok)':'var(--bad)'}">${fmt(m.sv/1e6,1)}</b></td></tr>
+ </table></div><div class="note">${t('rp_cost_note')} ${t('calc_note')}</div></div>
+ <div class="card noprint"><h2>${t('rp_prices')}</h2><div class="form">
+  <div><label>${t('p_gas')}</label><input type="number" value="${P.gas}" onchange="setPrice('gas',this.value)"></div>
+  <div><label>${t('p_mazut')}</label><input type="number" value="${P.mazut}" onchange="setPrice('mazut',this.value)"></div>
+  <div><label>${t('p_steam')}</label><input type="number" value="${P.steam}" onchange="setPrice('steam',this.value)"></div></div></div>
+ <div class="card"><h2>${t('rp_act')}</h2>
+  <div class="row"><span>${t('rp_readings')}</span><b>${S.readings.filter(r=>isToday(r.ts)).length}</b></div>
+  <div class="row"><span>${t('rp_events')}</span><b>${ev.length} (${t('rp_alarms')}: ${ev.filter(e=>e.kind==='alarm').length})</b></div>
+  <div class="row"><span>${t('rp_water')}</span><b>${S.water.filter(w=>isToday(w.ts)).length} (${S.water.filter(w=>isToday(w.ts)&&waterBad(w)).length})</b></div>
+  <div class="row"><span>${t('kpi_overdue')}</span><b>${S.equipment.filter(e=>eqState(e)==='bad').length}</b></div>
+ </div>`;
+}
+function setPrice(k,v){const n=num(v);S.prices[k]=n==null?0:n;save();render()}
+
+/* ============ PAGE: DOCUMENT ============ */
+function page_doc(){
+ return `<div class="card"><h2>${t('doc_title')}</h2><p class="muted">${t('doc_src')}</p><div class="tablewrap"><table>${DOC_DATA.map(r=>`<tr><td>${L(r[0])}</td><td><b>${L(r[1])}</b></td></tr>`).join('')}</table></div></div>
+ <div class="card"><h2>${t('doc_issues')}</h2>${ISSUES.map((x,i)=>`<div class="issue ${x.s==='bad'?'bad':(x.s==='mute'?'mute':'')}"><span class="badge ${x.s}">${t('sev_'+x.s)}</span> <b>${i+1}.</b> ${L(x)}</div>`).join('')}</div>`;
+}
+
+/* ============ PAGE: FEEDBACK ============ */
+let RATE=0;
+function page_feedback(){
+ const list=[...S.feedback].sort((a,b)=>b.ts.localeCompare(a.ts));
+ return `<div class="card"><h2>${t('fb_title')}</h2><p>${t('fb_intro')}</p><div class="form">
+  <div><label>${t('fb_name')}</label><input id="f_n" value="${esc(S.user)}"></div>
+  <div><label>${t('fb_role')}</label><input id="f_r"></div>
+  <div><label>${t('fb_page')}</label><select id="f_p"><option value="all">${t('fb_all')}</option>${PAGES.filter(p=>p!=='feedback'&&p!=='help').map(p=>`<option value="${p}">${t('nav_'+p)}</option>`).join('')}</select></div>
+  <div><label>${t('fb_rate')}</label><div class="stars" id="f_stars">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=RATE?'on':''}" onclick="setRate(${i})">${i<=RATE?'★':'☆'}</button>`).join(' ')}</div></div>
+  <div class="wide"><label>${t('fb_good')}</label><textarea id="f_g"></textarea></div>
+  <div class="wide"><label>${t('fb_bad')}</label><textarea id="f_b"></textarea></div>
+  <div><button onclick="saveFb()">${t('fb_send')}</button></div></div></div>
+ <div class="card"><h2>${t('fb_list')} (${list.length})</h2>
+  <div class="actions" style="margin-bottom:10px"><button onclick="dlFb()" ${list.length?'':'disabled'}>${t('fb_dl')}</button><button class="sec" onclick="copyFb()" ${list.length?'':'disabled'}>${t('fb_copy')}</button></div>
+  ${list.length?list.map(f=>`<div class="issue mute"><b>${esc(f.name)}</b> ${f.role?'· '+esc(f.role):''} · ${f.page==='all'?t('fb_all'):t('nav_'+f.page)} · ${'★'.repeat(f.rate)}${'☆'.repeat(5-f.rate)} <span class="muted">${fmtTs(f.ts)}</span>
+   ${f.good?`<div>👍 ${esc(f.good)}</div>`:''}${f.bad?`<div>✍ ${esc(f.bad)}</div>`:''}<button class="small sec" style="margin-top:6px" onclick="delFb('${f.ts}')">${t('fb_del')}</button></div>`).join(''):`<p class="muted">${t('fb_none')}</p>`}
+ </div>`;
+}
+function setRate(i){RATE=i;document.querySelectorAll('#f_stars button').forEach((b,k)=>{b.classList.toggle('on',k<i);b.textContent=k<i?'★':'☆'})}
+function saveFb(){
+ const f={ts:new Date().toISOString(),name:$('f_n').value.trim()||S.user||'—',role:$('f_r').value.trim(),page:$('f_p').value,rate:RATE,good:$('f_g').value.trim(),bad:$('f_b').value.trim()};
+ if(!f.rate&&!f.good&&!f.bad){toast(t('fb_need'));return}
+ if(!S.user&&f.name!=='—')S.user=f.name;
+ S.feedback.push(f);RATE=0;flash(t('fb_saved'));save();render();
+}
+function delFb(ts){S.feedback=S.feedback.filter(f=>f.ts!==ts);save();render()}
+function fbText(){
+ const lines=['FNQIZ / ФНПЗ — '+t('app')+' — '+t('fb_list'),fmtTs(new Date().toISOString()),'==============================='];
+ S.feedback.forEach((f,i)=>{lines.push('','#'+(i+1)+'  '+fmtTs(f.ts),t('fb_name')+': '+f.name+(f.role?'  |  '+t('fb_role')+': '+f.role:''),t('fb_page')+': '+(f.page==='all'?t('fb_all'):t('nav_'+f.page)),t('fb_rate')+': '+f.rate+'/5');if(f.good)lines.push(t('fb_good')+' '+f.good);if(f.bad)lines.push(t('fb_bad')+' '+f.bad)});
+ return lines.join('\n');
+}
+function dlFb(){const n=(S.user||'xodim').replace(/[^\wА-Яа-яЁёʻʼ.-]+/g,'_');download('FNQIZ_fikrlar_'+n+'_'+isoDate(new Date())+'.txt',fbText())}
+function copyFb(){const txt=fbText();const ok=()=>toast(t('fb_copied'));if(IN_FRAME){showText('FNQIZ_fikrlar.txt',txt);return}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,()=>fallbackCopy(txt,ok));else fallbackCopy(txt,ok)}
+function fallbackCopy(txt,ok){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}
+
+/* ============ PAGE: HELP ============ */
+function page_help(){
+ return `<div class="card"><h2>${t('h_title')}</h2><ol>${t('h_steps').map(s=>`<li>${s}</li>`).join('')}</ol></div>
+ <div class="card"><h2>${t('h_data')}</h2><p>${t('h_store')}</p><div class="actions">
+ <button onclick="download('FNQIZ_data_'+isoDate(new Date())+'.json',JSON.stringify(S,null,1),'application/json')">${t('h_export')}</button>
+ <button class="sec" onclick="$('imp').click()">${t('h_import')}</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importFile(this)">
+ <button class="danger" onclick="askReset()">${t('h_reset')}</button></div></div>`;
+}
+function askReset(){showModal(`<h2>${t('h_reset')}</h2><p>${t('h_reset_q')}</p><div class="actions"><button class="danger" onclick="S=seed(S.lang);save();closeModal();render()">${t('h_reset')}</button><button class="sec" onclick="closeModal()">${t('cancel')}</button></div>`)}
+function showText(name,text){showModal(`<h2>${esc(name)}</h2><p class="muted">${t('copy_hint')}</p><textarea id="st_t" style="min-height:260px;font-size:12px" readonly>${esc(text)}</textarea><div class="actions" style="margin-top:12px"><button onclick="copyBox()">${t('fb_copy')}</button><button class="sec" onclick="closeModal()">${t('close')}</button></div>`)}
+function copyBox(){const ta=$('st_t');ta.select();const ok=()=>toast(t('fb_copied'));if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(ok,()=>{try{document.execCommand('copy');ok()}catch(e){}});else{try{document.execCommand('copy');ok()}catch(e){}}}
+function importFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);if(!s||s.v!==1||!Array.isArray(s.boilers))throw 0;S=s;save();flash(t('h_imported'));render()}catch(e){toast(t('h_badfile'))}};r.readAsText(f)}
+
+/* ============ START ============ */
+const PAGE_FN={dash:page_dash,shift:page_shift,events:page_events,water:page_water,equip:page_equip,staff:page_staff,reports:page_reports,doc:page_doc,feedback:page_feedback,help:page_help};
+S=loadState();
+window.addEventListener('hashchange',render);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+render();
+</script>
+</body>
+</html>
